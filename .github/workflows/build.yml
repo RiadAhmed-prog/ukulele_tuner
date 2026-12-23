@@ -1,0 +1,55 @@
+name: Build iPhone app
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the Xcode project
+        run: |
+          xcodebuild -version
+          brew install xcodegen
+          xcodegen generate
+      - name: Build the installable app
+        run: |
+          set -o pipefail
+          xcodebuild -project UkeTuner.xcodeproj -scheme UkeTuner -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tee build.log | grep -E "error:|warning: .*App/|BUILD" 
+          mkdir -p out/Payload
+          cp -R build/Build/Products/Release-iphoneos/UkeTuner.app out/Payload/
+          (cd out && zip -qr UkeTuner.ipa Payload && rm -rf Payload)
+      - uses: actions/upload-artifact@v4
+        with: { name: UkeTuner-ipa, path: out/UkeTuner.ipa }
+      - name: Test and photograph every screen
+        run: |
+          set -o pipefail
+          PHONE=$(xcrun simctl list devices available | grep -E "iPhone .*Pro Max" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          PAD=$(xcrun simctl list devices available | grep -E "iPad Air 11" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          xcodebuild -project UkeTuner.xcodeproj -scheme UkeTuner -destination "id=$PHONE" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO test | tee test.log | grep -E "error:|Test Case .*(passed|failed)|TEST"
+          mkdir -p shots
+          APP=build/Build/Products/Debug-iphonesimulator/UkeTuner.app
+          for D in "$PHONE phone" "$PAD pad"; do
+            set -- $D
+            xcrun simctl bootstatus "$1" -b >/dev/null
+            xcrun simctl install "$1" "$APP"
+            for S in main intune any sheet ear settings editor stop; do
+              xcrun simctl terminate "$1" com.riadahmed.uketuner 2>/dev/null || true
+              xcrun simctl launch "$1" com.riadahmed.uketuner -demo $S >/dev/null
+              sleep 4
+              xcrun simctl io "$1" screenshot "shots/$2-$S.png" >/dev/null 2>&1
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-and-logs
+          path: |
+            shots
+            *.log
