@@ -4,16 +4,23 @@ import XCTest
 final class UkeTunerTests: XCTestCase {
     private func pluck(_ hz: Double, noise: Double = 0.004) -> [Float] {
         var seed: UInt64 = 42
-        return (0..<PitchDetector.windowSize).map { i in
-            let t = Double(i + 2048) / 48_000
-            var s = 0.0
+        var out = [Float]()
+        out.reserveCapacity(PitchDetector.windowSize)
+        for i in 0..<PitchDetector.windowSize {
+            let t: Double = Double(i + 2048) / 48_000
+            var s: Double = 0
             for h in 1...8 {
                 let n = Double(h)
-                s += pow(n, -1.1) * exp(-t * (1.5 + n * 1.2)) * sin(2 * .pi * n * hz * sqrt(1 + 2e-5 * n * n) * t + n * 1.3)
+                let level: Double = pow(n, -1.1) * exp(-t * (1.5 + n * 1.2))
+                let stretch: Double = sqrt(1 + 2e-5 * n * n)
+                let phase: Double = 2 * Double.pi * n * hz * stretch * t + n * 1.3
+                s += level * sin(phase)
             }
             seed = seed &* 6364136223846793005 &+ 1442695040888963407
-            return Float(0.1 * s + noise * (Double(seed >> 33) / Double(1 << 31) * 2 - 1))
+            let hiss: Double = Double(seed >> 33) / 2147483648.0 * 2 - 1
+            out.append(Float(0.1 * s + noise * hiss))
         }
+        return out
     }
 
     func testDetectsEveryStringNote() throws {

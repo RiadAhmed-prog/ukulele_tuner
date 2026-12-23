@@ -1,16 +1,20 @@
 name: Build iPhone app
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: build
+  cancel-in-progress: true
 jobs:
   build:
-    # Ask for several kinds of Mac at once and use whichever is free first.
+    # Ask for two kinds of Mac at once and use whichever is free first.
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-15, macos-15-intel]
+        os: [macos-15, macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
@@ -25,19 +29,29 @@ jobs:
           set -o pipefail
           xcodebuild -project UkeTuner.xcodeproj -scheme UkeTuner -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tee build.log | grep -E "error:|warning: .*App/|BUILD" 
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tee build.log | grep -E "error:|warning: .*App/|BUILD"
           mkdir -p out/Payload
           cp -R build/Build/Products/Release-iphoneos/UkeTuner.app out/Payload/
           (cd out && zip -qr UkeTuner.ipa Payload && rm -rf Payload)
       - uses: actions/upload-artifact@v4
-        with: { name: "UkeTuner-ipa-${{ matrix.os }}", path: out/UkeTuner.ipa }
-      - name: Test and photograph every screen
+        with:
+          name: UkeTuner-ipa-${{ matrix.os }}
+          path: out/UkeTuner.ipa
+      - name: Test
+        id: test
+        continue-on-error: true
         run: |
           set -o pipefail
-          PHONE=$(xcrun simctl list devices available | grep -E "iPhone .*Pro Max" | tail -1 | grep -oE "[0-9A-F-]{36}")
-          PAD=$(xcrun simctl list devices available | grep -E "iPad Air 11" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          PHONE=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \(" | tail -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
+          xcrun simctl list devices available | grep "$PHONE"
+          echo "PHONE=$PHONE" >> "$GITHUB_ENV"
           xcodebuild -project UkeTuner.xcodeproj -scheme UkeTuner -destination "id=$PHONE" -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO test | tee test.log | grep -E "error:|Test Case .*(passed|failed)|TEST"
+            CODE_SIGNING_ALLOWED=NO test 2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed)|TEST"
+      - name: Photograph every screen
+        if: always()
+        continue-on-error: true
+        run: |
+          PAD=$(xcrun simctl list devices available | grep -E "iPad Air 11" | tail -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
           mkdir -p shots
           APP=build/Build/Products/Debug-iphonesimulator/UkeTuner.app
           for D in "$PHONE phone" "$PAD pad"; do
@@ -51,10 +65,14 @@ jobs:
               xcrun simctl io "$1" screenshot "shots/$2-$S.png" >/dev/null 2>&1
             done
           done
-      - uses: actions/upload-artifact@v4
+          ls shots
+      - name: Save the app and pictures to the builds branch
         if: always()
-        with:
-          name: screenshots-and-logs-${{ matrix.os }}
-          path: |
-            shots
-            *.log
+        run: |
+          mkdir -p /tmp/res && cp -R out/UkeTuner.ipa shots build.log test.log /tmp/res/ 2>/dev/null || true
+          cd /tmp/res && git init -q && git checkout -q -b "builds-${{ matrix.os }}" && git add -A
+          git -c user.name="build" -c user.email="noreply@github.com" commit -qm "Build of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" "builds-${{ matrix.os }}"
+      - name: Report the test result
+        if: steps.test.outcome == 'failure'
+        run: exit 1
