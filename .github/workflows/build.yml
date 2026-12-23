@@ -1,12 +1,12 @@
 name: Build iPhone app
 on:
   push:
-    branches: [main]
+    branches: [intel-build]
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: build
+  group: build-intel
   cancel-in-progress: true
 jobs:
   build:
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26]
+        os: [macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
@@ -22,8 +22,8 @@ jobs:
       - name: Make the Xcode project
         run: |
           xcodebuild -version
-          brew install xcodegen
-          xcodegen generate
+          curl -fsSL -o /tmp/x.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q /tmp/x.zip -d /tmp/xg || brew install xcodegen
+          PATH="/tmp/xg/xcodegen/bin:$PATH" xcodegen generate
       - name: Build the installable app
         run: |
           set -o pipefail
@@ -37,6 +37,12 @@ jobs:
         with:
           name: UkeTuner-ipa-${{ matrix.os }}
           path: out/UkeTuner.ipa
+      - name: Save the app file early
+        run: |
+          mkdir -p /tmp/early && cp out/UkeTuner.ipa build.log /tmp/early/
+          cd /tmp/early && git init -q && git checkout -q -b "app-${{ matrix.os }}" && git add -A
+          git -c user.name="build" -c user.email="noreply@github.com" commit -qm "App from $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" "app-${{ matrix.os }}"
       - name: Test
         id: test
         continue-on-error: true
