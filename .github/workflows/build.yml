@@ -6,7 +6,12 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-26
+    # Ask for several kinds of Mac at once and use whichever is free first.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +30,7 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/UkeTuner.app out/Payload/
           (cd out && zip -qr UkeTuner.ipa Payload && rm -rf Payload)
       - uses: actions/upload-artifact@v4
-        with: { name: UkeTuner-ipa, path: out/UkeTuner.ipa }
+        with: { name: "UkeTuner-ipa-${{ matrix.os }}", path: out/UkeTuner.ipa }
       - name: Test and photograph every screen
         run: |
           set -o pipefail
@@ -49,7 +54,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots-and-logs
+          name: screenshots-and-logs-${{ matrix.os }}
           path: |
             shots
             *.log
