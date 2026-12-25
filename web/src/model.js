@@ -1,5 +1,5 @@
 import { FLATS, PRESETS, SHARPS, evaluate, physics, pitchClass, pull, toHz, toMidi } from './music.js';
-import { makeSmoother } from './pitch.js';
+import { makeSteadier } from './pitch.js';
 
 const DEFAULTS = { mine: [], selected: 'p0', size: 'Concert', lowG: false, a4: 440, tolerance: 3, filterNoise: true, leftHanded: false, flats: false, holdTone: false };
 const none = () => [false, false, false, false];
@@ -11,7 +11,7 @@ export class Tuner {
     this.settings = { ...DEFAULTS };
     try { Object.assign(this.settings, JSON.parse(store?.getItem('uke-tuner') || '{}')); } catch {}
     Object.assign(this, { tab: 'tune', anyNote: false, sheet: false, block: null, draft: null, pitch: null, lock: null, done: none(), playing: null, mic: 'starting' });
-    Object.assign(this, { guided: false, otherString: false, tracked: null, steady: 0, silent: 0, smoother: makeSmoother(), changed: () => {} });
+    Object.assign(this, { guided: false, otherString: false, tracked: null, steady: 0, silent: 0, steadier: makeSteadier(), before: null, calm: null, calmAge: 0, changed: () => {} });
   }
   set(values) { Object.assign(this.settings, values); try { this.store?.setItem('uke-tuner', JSON.stringify(this.settings)); } catch {} this.changed(); }
 
@@ -23,14 +23,17 @@ export class Tuner {
   get order() { return this.settings.leftHanded ? [3, 2, 1, 0] : [0, 1, 2, 3]; }
   name(m) { return this.names[pitchClass(m)]; }
   hz(m) { return toHz(m, this.settings.a4); }
-  get reading() {
-    return evaluate({ pitch: this.pitch, notes: this.tuning.notes, phys: this.phys, lock: this.lock, tolerance: this.settings.tolerance, anyNote: this.anyNote, otherString: this.otherString });
+  // The hand and colour follow `reading`. The words and numbers follow `words`, which changes only a few times a second.
+  get reading() { return this.read(this.pitch); }
+  get words() { return this.read(this.pitch === null ? null : this.calm ?? this.pitch); }
+  read(pitch) {
+    return evaluate({ before: this.before, pitch, notes: this.tuning.notes, phys: this.phys, lock: this.lock, tolerance: this.settings.tolerance, anyNote: this.anyNote, otherString: this.otherString });
   }
   get hint() {
     if (this.mic === 'denied') return 'Microphone is off';
     if (this.mic === 'failed') return 'Can’t hear anything';
     if (this.mic === 'tap') return 'Ready when you are';
-    const r = this.reading, note = this.name(r.target), far = Math.abs(r.cents) > 50;
+    const r = this.words, note = this.name(r.target), far = Math.abs(r.cents) > 50;
     switch (r.kind) {
       case 'idle': return 'Listening…';
       case 'ok': return this.anyNote ? `That’s ${note}, in tune` : 'In tune';
@@ -45,29 +48,29 @@ export class Tuner {
     if (this.mic === 'failed') return 'Tap here to try again';
     if (this.mic === 'tap') return 'Tap the dial to start listening';
     if (this.anyNote) return 'Highlighted notes belong to your tuning';
-    const r = this.reading, note = this.name(r.target);
+    const r = this.words, note = this.name(r.target);
     switch (r.kind) {
       case 'idle': return this.lock === null ? 'Play any string' : `Play the ${note} string (string ${4 - r.string})`;
       case 'ok': return this.done.every(Boolean) ? 'All four strings are ready. Go play!' : 'Now play the next string';
-      case 'stop': return `${Math.round(pull(this.pitch - this.phys.base[r.string]) * 100)}% of its normal pull. It could snap`;
+      case 'stop': return `${Math.round(pull((this.calm ?? this.pitch) - this.phys.base[r.string]) * 100)}% of its normal pull. It could snap`;
       case 'ask': return this.lock === null ? 'Tap it below before you turn a peg' : `Check first, then ${r.cents < 0 ? 'tighten' : 'loosen'} it slowly`;
       case 'low': return `Tighten the ${note} string${r.cents < -50 ? ' slowly' : ''}`;
       default: return `Loosen the ${note} string`;
     }
   }
 
-  clearPitch() { this.pitch = null; this.otherString = false; this.steady = 0; this.silent = 0; this.smoother.reset(); }
+  clearPitch() { Object.assign(this, { pitch: null, calm: null, before: null, otherString: false, steady: 0, silent: 0 }); this.steadier.reset(); }
 
-  hear(hz) {
+  hear(hz, level) {
+    const p = this.steadier.add(hz === null ? null : toMidi(hz, this.settings.a4), level);
     if (hz === null) {
       this.silent++;
       this.steady = 0;
-      if (this.silent === 6) this.smoother.reset();
+      if (this.silent === 12) this.steadier.reset();
       if ((this.silent === 19 && this.moveOn()) || (this.silent === 70 && this.pitch !== null)) { this.clearPitch(); this.changed(); }
       return;
     }
     this.silent = 0;
-    const p = this.smoother.add(toMidi(hz, this.settings.a4));
     if (p === null) return;
     if (this.pitch !== null && Math.abs(p - this.pitch) > 1.5) this.moveOn();
     // A jump that lands on another string's note is most likely that other string.
@@ -79,8 +82,10 @@ export class Tuner {
       if (!this.otherString) this.tracked = p;
     } else this.otherString = false;
     this.pitch = p;
+    const r = this.reading;
+    if (++this.calmAge >= 6 || this.calm === null || r.kind !== this.before?.kind || r.target !== this.before?.target || Math.abs(p - this.calm) > 0.15) { this.calm = p; this.calmAge = 0; }
+    this.before = r;
     if (!this.anyNote) {
-      const r = this.reading;
       this.steady = r.kind === 'ok' ? this.steady + 1 : 0;
       if (this.steady === 6) this.done[r.string] = true;
       else if (this.done[r.string] && ['low', 'high', 'stop'].includes(r.kind) && Math.abs(r.cents) > this.settings.tolerance + 2) this.done[r.string] = false;
@@ -97,7 +102,7 @@ export class Tuner {
     this.otherString = false;
     return true;
   }
-  toggleLock(i) { Object.assign(this, { lock: this.lock === i ? null : i, guided: false, tracked: null, otherString: false, steady: 0 }); this.changed(); }
+  toggleLock(i) { Object.assign(this, { lock: this.lock === i ? null : i, guided: false, tracked: null, otherString: false, steady: 0, before: null }); this.changed(); }
 
   pick(t) {
     const { problem } = this.phys.judge(t.notes);

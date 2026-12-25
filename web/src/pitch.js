@@ -15,7 +15,8 @@ export function makeDetector(sampleRate) {
     for (let i = 0; i < n; i++) mean += input[i];
     mean /= n;
     for (let i = 0; i < n; i++) { x[i] = input[i] - mean; energy += x[i] * x[i]; }
-    if (Math.sqrt(energy / n) < minLevel) return null;
+    detect.level = Math.sqrt(energy / n);
+    if (detect.level < minLevel) return null;
     let m = 2 * energy;
     for (let t = 0; t <= maxLag + 1; t++) {
       let r = 0;
@@ -50,28 +51,43 @@ export function makeDetector(sampleRate) {
   };
 }
 
-// Steadies the readings: takes the middle of the last few, but follows real jumps at once.
-export function makeSmoother() {
-  let recent = [], strays = [];
-  const median = (v) => {
-    if (!v.length) return null;
-    const s = [...v].sort((a, b) => a - b), h = s.length >> 1;
-    return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
-  };
+const median = (v) => {
+  const s = [...v].sort((a, b) => a - b), h = s.length >> 1;
+  return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
+};
+
+// Steadies the readings, about 23 a second, so the hand glides instead of shaking:
+//  - A string is sharp for a moment just after it is plucked, so that moment is skipped.
+//  - The middle of the last few readings is used, so one wrong reading changes nothing.
+//  - Small changes are followed slowly and big ones quickly, so it is calm but keeps up with the peg.
+//  - When the note has nearly faded away, the last good answer stays.
+export function makeSteadier() {
+  const SKIP = 3, KEEP = 7;
+  let recent = [], strays = [], value = null, skip = 0, last = 0, peak = 0;
   return {
-    reset() { recent = []; strays = []; },
-    add(midi) {
-      const middle = median(recent);
-      if (middle !== null && Math.abs(midi - middle) > 0.8) {
+    reset() { recent = []; strays = []; value = null; skip = 0; last = 0; peak = 0; },
+    // Returns the steady pitch, or null when there is nothing new to show.
+    add(midi, level = 1) {
+      if (level > last * 1.6) { skip = SKIP; peak = level; recent = []; strays = []; }
+      last = level;
+      peak = Math.max(peak, level);
+      if (midi === null || level < peak * 0.05) return null;
+      if (skip > 0) { skip--; return null; }
+      if (recent.length && Math.abs(midi - median(recent)) > 0.6) {
         strays.push(midi);
-        if (strays.length < 2) return null;
-        recent = strays; strays = [];
+        if (strays.length < 3) return null;
+        recent = strays;
+        strays = [];
       } else {
         strays = [];
         recent.push(midi);
-        if (recent.length > 5) recent.shift();
+        if (recent.length > KEEP) recent.shift();
       }
-      return median(recent);
+      if (recent.length < 3) return null;
+      const middle = median(recent);
+      const gap = value === null ? Infinity : Math.abs(middle - value);
+      value = gap > 1 ? middle : value + (middle - value) * Math.min(0.6, 0.1 + gap * 2.5);
+      return value;
     },
   };
 }

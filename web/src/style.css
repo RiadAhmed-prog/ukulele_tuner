@@ -23,7 +23,7 @@ nav{flex:none;padding:8px 20px max(20px,env(safe-area-inset-bottom));display:gri
 .dial{--d:330px;position:relative;width:var(--d);height:var(--d);flex:none;align-self:center;margin-top:18px;border-radius:50%;background:var(--deep);color:#fff;transition:background-color .25s;display:block}
 .dial.ok{background:var(--mint);color:var(--ink)}.dial.stop{background:var(--red)}
 .dial>svg{position:absolute;inset:0;width:100%;height:100%}
-.hand{transition:transform .28s ease-out;transform-origin:50% 50%}
+.hand{transition:transform .35s ease-out;transform-origin:50% 50%}
 .hub{position:absolute;inset:23.333%;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background-color .25s;font-variant-numeric:tabular-nums}
 .ok .hub{background:var(--deep);color:#fff}
 .hub .note{font-size:88px;line-height:84px;font-weight:900;display:flex;align-items:flex-end}

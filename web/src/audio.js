@@ -34,7 +34,8 @@ export async function startMic(onFrame, isQuiet) {
     if (c.state !== 'running' || !live()) return;
     analyser.getFloatTimeDomainData(buffer);
     const quiet = isQuiet();
-    onFrame(detect(buffer, quiet ? 0.002 : 0.0008, quiet ? 0.85 : 0.75));
+    const hz = detect(buffer, quiet ? 0.002 : 0.0008, quiet ? 0.85 : 0.75);
+    onFrame(hz, detect.level);
   }, 43);
   return 'on';
 }

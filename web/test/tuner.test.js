@@ -82,3 +82,23 @@ test('own tunings are added, kept after closing, edited and deleted', () => {
   again.edit(again.tuning); again.deleteDraft();
   assert.equal(new Tuner(store).tuning.id, 'p0');
 });
+test('the hand stays calm on a shaky note, and still follows the peg', () => {
+  let seed = 3;
+  const shake = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648 - 0.5) * 0.12;
+  const m = new Tuner(null), seen = [];
+  m.toggleLock(2);
+  m.hear(toHz(64.2), 0.1);
+  for (let i = 0; i < 60; i++) { m.hear(toHz(63.85 + shake() + (i % 17 === 5 ? 12 : 0)), 0.1 - i * 0.001); if (i > 12) seen.push(m.pitch); }
+  assert.ok(Math.max(...seen) - Math.min(...seen) < 0.04, 'moves less than 4 cents');
+  for (let i = 0; i < 20; i++) m.hear(toHz(64), 0.05);
+  assert.equal(m.reading.kind, 'ok');
+});
+test('stays in tune at the edge instead of flickering', () => {
+  const m = new Tuner(null), kinds = new Set();
+  m.toggleLock(2);
+  for (let i = 0; i < 20; i++) m.hear(toHz(64), 0.1);
+  for (let i = 0; i < 60; i++) { m.hear(toHz(64.033 + (i % 8 < 4 ? 0.008 : -0.008)), 0.1); kinds.add(m.reading.kind); }
+  assert.deepEqual([...kinds], ['ok']);
+  for (let i = 0; i < 30; i++) m.hear(toHz(64.08), 0.1);
+  assert.equal(m.reading.kind, 'high');
+});

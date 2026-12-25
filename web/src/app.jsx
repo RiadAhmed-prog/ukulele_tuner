@@ -16,7 +16,7 @@ async function listen() {
   if (demo || m.tab !== 'tune' || document.hidden) return;
   if (!navigator.mediaDevices?.getUserMedia) { m.mic = 'failed'; m.changed(); return; }
   try {
-    m.mic = await startMic((hz) => m.hear(hz), () => m.settings.filterNoise);
+    m.mic = await startMic((hz, level) => m.hear(hz, level), () => m.settings.filterNoise);
     if (m.tab !== 'tune' || document.hidden) pauseMic();
     else if (m.mic === 'on') keepAwake();
   } catch (e) { m.mic = e.name === 'NotAllowedError' ? 'denied' : 'failed'; }
@@ -52,13 +52,14 @@ const Tick = ({ deg, from, to, w, o }) => { const [x1, y1] = point(deg, from), [
 const centsText = (c) => (c === 0 ? 'Spot on' : `${Math.abs(c)} ${Math.abs(c) === 1 ? 'cent' : 'cents'} ${c < 0 ? 'low' : 'high'}`);
 
 function Dial() {
+  const w = m.words, heard = m.calm ?? m.pitch;
   const r = m.reading, ok = r.kind === 'ok', stop = r.kind === 'stop', has = m.pitch !== null, unsure = stop || r.kind === 'ask';
-  const shown = unsure ? Math.round(m.pitch) : r.target;
+  const shown = unsure ? Math.round(heard) : r.target;
   const hand = ok ? '#0F3A36' : stop ? '#fff' : '#FFB224';
   const half = m.settings.tolerance * 2.6 + 1.5, [ax, ay] = point(-half, 142), [bx, by] = point(half, 142);
   const mine = m.tuning.notes.map(pitchClass);
   const deg = m.anyNote ? m.pitch * 30 : Math.max(-50, Math.min(50, r.cents)) * 2.6;
-  const label = m.mic === 'tap' ? 'Start listening' : has ? `${m.name(r.target)}, ${centsText(r.cents)}` : 'Dial. No note heard';
+  const label = m.mic === 'tap' ? 'Start listening' : has ? `${m.name(r.target)}, ${centsText(w.cents)}` : 'Dial. No note heard';
   return (
     <button class={`dial ${r.kind}`} aria-label={label} onClick={() => { if (m.mic !== 'on') listen(); }}>
       <svg viewBox="-165 -165 330 330" aria-hidden="true">
@@ -80,8 +81,8 @@ function Dial() {
       <span class="hub">
         {has ? <>
           <span class={`note ${m.name(shown).length > 1 ? 'wide' : ''}`}>{m.name(shown)}<span class="oct">{octave(shown)}</span></span>
-          <span class="hz">{m.hz(m.pitch).toFixed(1)} Hz</span>
-          <span class="cents">{unsure ? `aiming for ${m.hz(r.target).toFixed(0)} Hz` : centsText(r.cents)}</span>
+          <span class="hz">{m.hz(heard).toFixed(1)} Hz</span>
+          <span class="cents">{unsure ? `aiming for ${m.hz(r.target).toFixed(0)} Hz` : centsText(w.cents)}</span>
         </> : <span class="wait">{m.mic === 'tap' ? <>Tap<br />to start</> : <>Play<br />a string</>}</span>}
       </span>
     </button>
@@ -108,7 +109,7 @@ function Fine() {
   return <div class="fine" aria-hidden="true"><div class="track"><i class="bar" /><i class="mid" />{m.pitch !== null && <i class={`dot ${r.kind}`} style={{ left: `${50 + r.cents}%` }} />}</div><div class="ends"><span>Low</span><span style={{ color: 'var(--ink)' }}>Fine tuning</span><span>High</span></div></div>;
 }
 
-const Mode = () => <div class="seg">{[['My strings', false], ['Any note', true]].map(([label, v]) => <button key={label} class={m.anyNote === v ? 'sel' : ''} aria-pressed={m.anyNote === v} onClick={() => { m.anyNote = v; m.changed(); }}>{label}</button>)}</div>;
+const Mode = () => <div class="seg">{[['My strings', false], ['Any note', true]].map(([label, v]) => <button key={label} class={m.anyNote === v ? 'sel' : ''} aria-pressed={m.anyNote === v} onClick={() => { m.anyNote = v; m.before = null; m.changed(); }}>{label}</button>)}</div>;
 const Tabs = () => [['tune', 'Tune'], ['ear', 'By ear'], ['settings', 'Settings']].map(([id, label]) => <button key={id} class={`tab ${m.tab === id ? 'on' : ''}`} aria-pressed={m.tab === id} onClick={() => go(id)}>{label}</button>);
 const openSheet = () => { m.sheet = true; m.block = null; m.changed(); };
 const Switch = ({ label, k, before, style }) => <button class="switch" style={style} role="switch" aria-checked={m.settings[k]} onClick={() => { before?.(); m.set({ [k]: !m.settings[k] }); }}><span>{label}</span><i /></button>;

@@ -46,17 +46,20 @@ export function physics(size, lowG) {
 }
 
 // What the dial should say about one heard pitch.
-export function evaluate({ pitch, notes, phys, lock, tolerance, anyNote, otherString }) {
+// `before` is the last reading. It makes the answer stick a little, so it can't flicker at an edge.
+export function evaluate({ pitch, notes, phys, lock, tolerance, anyNote, otherString, before = null }) {
   if (pitch === null) return { kind: 'idle', string: lock ?? 0, target: notes[lock ?? 0], cents: 0 };
-  const judge = (c) => (Math.abs(c) <= tolerance ? 'ok' : c < 0 ? 'low' : 'high');
+  const slack = Math.min(2, Math.ceil(tolerance / 2));
+  const judge = (c, target) => (Math.abs(c) <= tolerance + (before?.kind === 'ok' && before.target === target ? slack : 0) ? 'ok' : c < 0 ? 'low' : 'high');
   if (anyNote) {
-    const target = Math.round(pitch), cents = Math.round((pitch - target) * 100);
-    return { kind: judge(cents), string: 0, target, cents };
+    const target = before && Math.abs(pitch - before.target) < 0.6 ? before.target : Math.round(pitch);
+    const cents = Math.round((pitch - target) * 100);
+    return { kind: judge(cents, target), string: 0, target, cents };
   }
   let i = lock ?? 0;
   if (lock === null) notes.forEach((n, j) => { if (Math.abs(pitch - n) < Math.abs(pitch - notes[i])) i = j; });
   const cents = Math.round((pitch - notes[i]) * 100);
-  let kind = judge(cents);
+  let kind = judge(cents, notes[i]);
   if (kind !== 'ok') {
     if (otherString) kind = 'ask';
     else if (lock !== null && cents > 0 && pitch - phys.base[i] > 2.05) kind = 'stop';
