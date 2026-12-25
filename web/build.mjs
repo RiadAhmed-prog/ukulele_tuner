@@ -1,7 +1,8 @@
-// Puts the whole tuner in one page: docs/index.html. Run: npm install && npm run build
+// Puts the whole tuner in one page. Run: npm install && npm run build
+// It is saved in both docs/ and the main folder, so GitHub Pages can be set to either one.
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 const js = (await build({ entryPoints: ['src/app.jsx'], bundle: true, minify: true, write: false, target: 'safari16', format: 'iife', jsx: 'automatic', jsxImportSource: 'preact' })).outputFiles[0].text.replaceAll('</script', '<\\/script');
 // One design pixel is 0.1rem, so the screen can be scaled in one place. PX is left alone.
 const css = readFileSync('src/style.css', 'utf8').replace(/(\d*\.?\d+)px/g, (_, n) => `${+(n / 10).toFixed(4)}rem`);
@@ -38,4 +39,5 @@ self.addEventListener('fetch', (e) => {
 });
 `);
 writeFileSync('../docs/.nojekyll', '');
+for (const f of ['index.html', 'manifest.webmanifest', 'sw.js', '.nojekyll', 'icon-180.png', 'icon-512.png']) copyFileSync(`../docs/${f}`, `../${f}`);
 console.log(`docs/index.html ${(html.length / 1024).toFixed(0)} KB, version ${version}`);

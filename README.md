@@ -14,5 +14,5 @@ On a Mac: `brew install xcodegen && xcodegen generate`, then open `UkeTuner.xcod
 
 ## Web version
 
-`docs/` holds the same tuner as a web page. It opens from a Home Screen icon and works offline. Sound is handled on the phone and never sent.
+The same tuner is also a web page: https://riadahmed-prog.github.io/ukulele_tuner/ (`index.html`, with a copy in `docs/`). It opens from a Home Screen icon and works offline. Sound is handled on the phone and never sent.
 The source is in `web/`: `npm install && npm test && npm run build`.
