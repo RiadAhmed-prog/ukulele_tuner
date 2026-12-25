@@ -1,0 +1,544 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project UkeTuner.xcodeproj -scheme UkeTuner -destination id=8D480244-9FA9-4171-AC1D-AF5BB496C7F2 -derivedDataPath build CODE_SIGNING_ALLOWED=NO test
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8D480244-9FA9-4171-AC1D-AF5BB496C7F2, OS:26.2, name:iPhone 16 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8D480244-9FA9-4171-AC1D-AF5BB496C7F2, OS:26.2, name:iPhone 16 Pro }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'UkeTunerTests' in project 'UkeTuner'
+        ➜ Explicit dependency on target 'UkeTuner' in project 'UkeTuner'
+    Target 'UkeTuner' in project 'UkeTuner' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 18184dcd4c40dc2be3cf5e11e248ae1f
+Build description path: /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/XCBuildData/18184dcd4c40dc2be3cf5e11e248ae1f.xcbuilddata
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk /Users/runner/work/ukulele_tuner/ukulele_tuner/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner/UkeTuner.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -o /Users/runner/work/ukulele_tuner/ukulele_tuner/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner-fadb405419cce04ee90debd69ea39664-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner/UkeTuner.xcodeproj
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner-fadb405419cce04ee90debd69ea39664-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner/UkeTuner.xcodeproj
+    builtin-create-build-directory /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner/UkeTuner.xcodeproj
+    builtin-create-build-directory /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner.DependencyStaticMetadataFileList (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner.hmap (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/empty-UkeTunerTests.plist (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/empty-UkeTunerTests.plist
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests.hmap (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests.DependencyStaticMetadataFileList (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests.DependencyMetadataFileList (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-project-headers.hmap (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-own-target-headers.hmap (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-generated-files.hmap (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-all-target-headers.hmap (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-all-non-framework-target-headers.hmap (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests_const_extract_protocols.json (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.SwiftFileList (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.SwiftConstValuesFileList (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.LinkFileList (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests-OutputFileMap.json (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner.DependencyMetadataFileList (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-project-headers.hmap (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-own-target-headers.hmap (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-generated-files.hmap (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-all-target-headers.hmap (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-all-non-framework-target-headers.hmap (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-DebugDylibPath-normal-arm64.txt (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-DebugDylibInstallName-normal-arm64.txt (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner_const_extract_protocols.json (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.SwiftFileList (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.SwiftConstValuesFileList (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.LinkFileList (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner-OutputFileMap.json (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    write-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner-OutputFileMap.json
+
+MkDir /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /bin/mkdir -p /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest
+
+MkDir /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /bin/mkdir -p /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns
+
+MkDir /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /bin/mkdir -p /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks
+
+MkDir /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /bin/mkdir -p /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app
+
+Ld /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/__preview.dylib normal (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -install_name @rpath/UkeTuner.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner_dependency_info.dat -o /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/__preview.dylib
+
+MkDir /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_output/unthinned (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /bin/mkdir -p /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_output/thinned (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /bin/mkdir -p /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Assets.xcassets (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Assets.xcassets --compile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier com.riadahmed.uketuner --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks/libXCTestBundleInject.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks/XCUnit.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks/XCTestCore.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks
+
+CompileAssetCatalogVariant thinned /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Assets.xcassets (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Assets.xcassets --compile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone17,1 --filter-for-device-os-version 26.2 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver UkeTuner normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UkeTuner -Onone -enforce-exclusivity\=checked @/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-generated-files.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-own-target-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-project-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner-Swift.h -working-directory /Users/runner/work/ukulele_tuner/ukulele_tuner -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ UkeTuner (in target 'UkeTuner' from project 'UkeTuner')
+EmitSwiftModule normal arm64 (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 Compiling\ TuneView.swift,\ TunerModel.swift,\ TuningSheet.swift,\ UkeTunerApp.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/TuneView.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/TunerModel.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/TuningSheet.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/UkeTunerApp.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'UkeTuner' from project 'UkeTuner')
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/TuneView.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/TunerModel.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/TuningSheet.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/UkeTunerApp.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 Compiling\ PitchDetector.swift,\ RootView.swift,\ SettingsView.swift,\ Sound.swift,\ Theme.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/PitchDetector.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/RootView.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/SettingsView.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Sound.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/Theme.swift (in target 'UkeTuner' from project 'UkeTuner')
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/PitchDetector.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/RootView.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/SettingsView.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Sound.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/Theme.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+LinkAssetCatalog /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Assets.xcassets (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-linkAssetCatalog --thinned /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app --plist-output /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/AppIcon60x60@2x.png (in target 'UkeTuner' from project 'UkeTuner')
+note: Emplaced /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Assets.car (in target 'UkeTuner' from project 'UkeTuner')
+note: Emplaced /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/AppIcon76x76@2x~ipad.png (in target 'UkeTuner' from project 'UkeTuner')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for UkeTuner (in target 'UkeTuner' from project 'UkeTuner')
+
+SwiftDriver\ Compilation\ Requirements UkeTuner normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UkeTuner -Onone -enforce-exclusivity\=checked @/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-generated-files.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-own-target-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-project-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner-Swift.h -working-directory /Users/runner/work/ukulele_tuner/ukulele_tuner -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Info.plist /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Info.plist (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-infoPlistUtility /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/assetcatalog_generated_info.plist -o /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Info.plist
+
+SwiftMergeGeneratedHeaders /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/UkeTuner-Swift.h /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner-Swift.h (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner-Swift.h -o /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/UkeTuner-Swift.h
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.swiftmodule (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.swiftmodule /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.swiftdoc (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.swiftdoc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.abi.json (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.abi.json /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.swiftsourceinfo (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.swiftsourceinfo /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ DialView.swift,\ EarView.swift,\ EditorView.swift,\ Music.swift,\ PadLayout.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/DialView.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/EarView.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/EditorView.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Music.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/PadLayout.swift (in target 'UkeTuner' from project 'UkeTuner')
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/DialView.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/EarView.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/EditorView.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Music.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/App/Views/PadLayout.swift (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling DialView.swift, EarView.swift, EditorView.swift, Music.swift, PadLayout.swift (in target 'UkeTuner' from project 'UkeTuner')
+
+SwiftDriver UkeTunerTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UkeTunerTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-generated-files.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-own-target-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-project-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests-Swift.h -working-directory /Users/runner/work/ukulele_tuner/ukulele_tuner -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ UkeTunerTests (in target 'UkeTunerTests' from project 'UkeTuner')
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/Tests/UkeTunerTests.swift (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftCompile normal arm64 Compiling\ UkeTunerTests.swift /Users/runner/work/ukulele_tuner/ukulele_tuner/Tests/UkeTunerTests.swift (in target 'UkeTunerTests' from project 'UkeTuner')
+SwiftCompile normal arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/Tests/UkeTunerTests.swift (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling PitchDetector.swift, RootView.swift, SettingsView.swift, Sound.swift, Theme.swift (in target 'UkeTuner' from project 'UkeTuner')
+
+SwiftDriverJobDiscovery normal arm64 Compiling TuneView.swift, TunerModel.swift, TuningSheet.swift, UkeTunerApp.swift, GeneratedAssetSymbols.swift (in target 'UkeTuner' from project 'UkeTuner')
+
+SwiftDriver\ Compilation UkeTuner normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UkeTuner -Onone -enforce-exclusivity\=checked @/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-generated-files.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-own-target-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-project-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner-Swift.h -working-directory /Users/runner/work/ukulele_tuner/ukulele_tuner -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/UkeTuner.debug.dylib normal (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.LinkFileList -install_name @rpath/UkeTuner.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/UkeTuner.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-ExecutorLinkFileList-normal-arm64.txt (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    construct-stub-executor-link-file-list /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/UkeTuner.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'UkeTuner' from project 'UkeTuner')
+
+Ld /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/UkeTuner normal (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/UkeTuner.debug.dylib -o /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/UkeTuner
+
+ExtractAppIntentsMetadata (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name UkeTuner --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.riadahmed.uketuner --output /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/UkeTuner --dependency-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner_dependency_info.dat --stringsdata-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.SwiftFileList --metadata-file-list /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/Objects-normal/arm64/UkeTuner.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 05:52:25.607 appintentsmetadataprocessor[3772:14728] Starting appintentsmetadataprocessor export
+2026-12-25 05:52:25.610 appintentsmetadataprocessor[3772:14728] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/UkeTuner.debug.dylib --scan-folder /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks --scan-folder /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns --scan-folder /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/SystemExtensions --scan-folder /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Info.plist --temp-dir-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/ssu --bundle-id com.riadahmed.uketuner --product-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app --extracted-metadata-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/Metadata.appintents --metadata-file-list /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTuner.build/UkeTuner.DependencyMetadataFileList --archive-ssu-assets
+2026-12-25 05:52:25.700 appintentsnltrainingprocessor[3775:14752] Parsing options for appintentsnltrainingprocessor
+2026-12-25 05:52:25.701 appintentsnltrainingprocessor[3775:14752] No AppShortcuts found - Skipping.
+
+ProcessInfoPlistFile /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/Info.plist /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/empty-UkeTunerTests.plist (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-infoPlistUtility /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/empty-UkeTunerTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for UkeTunerTests (in target 'UkeTunerTests' from project 'UkeTuner')
+
+SwiftDriver\ Compilation\ Requirements UkeTunerTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UkeTunerTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-generated-files.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-own-target-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-project-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests-Swift.h -working-directory /Users/runner/work/ukulele_tuner/ukulele_tuner -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTunerTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.swiftmodule (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.swiftmodule /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTunerTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftMergeGeneratedHeaders /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/DerivedSources/UkeTunerTests-Swift.h /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests-Swift.h (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests-Swift.h -o /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/DerivedSources/UkeTunerTests-Swift.h
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTunerTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.swiftdoc (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.swiftdoc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTunerTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTunerTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.abi.json (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.abi.json /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTunerTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTunerTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.swiftsourceinfo (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.swiftsourceinfo /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTunerTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling UkeTunerTests.swift (in target 'UkeTunerTests' from project 'UkeTuner')
+
+SwiftDriver\ Compilation UkeTunerTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UkeTunerTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-generated-files.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-own-target-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests-project-headers.hmap -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests-Swift.h -working-directory /Users/runner/work/ukulele_tuner/ukulele_tuner -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/UkeTunerTests normal (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -bundle_loader /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/UkeTuner -Xlinker -object_path_lto -Xlinker /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.swiftmodule -framework XCTest -lXCTestSwiftSupport /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/UkeTuner.debug.dylib -o /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/UkeTunerTests
+
+ExtractAppIntentsMetadata (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name UkeTunerTests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.riadahmed.UkeTunerTests --output /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/UkeTunerTests --dependency-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests_dependency_info.dat --stringsdata-file /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.SwiftFileList --metadata-file-list /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/Objects-normal/arm64/UkeTunerTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 05:52:31.163 appintentsmetadataprocessor[3799:14914] Starting appintentsmetadataprocessor export
+2026-12-25 05:52:31.165 appintentsmetadataprocessor[3799:14914] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/UkeTunerTests --scan-folder /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/Frameworks --scan-folder /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/PlugIns --scan-folder /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/SystemExtensions --scan-folder /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/Info.plist --temp-dir-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/ssu --bundle-id com.riadahmed.UkeTunerTests --product-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest --extracted-metadata-path /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Intermediates.noindex/UkeTuner.build/Debug-iphonesimulator/UkeTunerTests.build/UkeTunerTests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-25 05:52:31.190 appintentsnltrainingprocessor[3800:14915] Parsing options for appintentsnltrainingprocessor
+2026-12-25 05:52:31.191 appintentsnltrainingprocessor[3800:14915] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-RegisterExecutionPolicyException /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest
+
+Touch /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest (in target 'UkeTunerTests' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /usr/bin/touch -c /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app/PlugIns/UkeTunerTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-RegisterExecutionPolicyException /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app
+
+Validate /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    builtin-validationUtility /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app (in target 'UkeTuner' from project 'UkeTuner')
+    cd /Users/runner/work/ukulele_tuner/ukulele_tuner
+    /usr/bin/touch -c /Users/runner/work/ukulele_tuner/ukulele_tuner/build/Build/Products/Debug-iphonesimulator/UkeTuner.app
+
+2026-12-25 05:54:10.005512+0000 UkeTuner[4876:19922] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x60000021d4e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-25 05:54:10.439370+0000 UkeTuner[4876:19611] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-25 05:54:10.439530+0000 UkeTuner[4876:19611] Errors found! Invalidating cache...
+2026-12-25 05:54:10.814295+0000 UkeTuner[4876:19611] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-25 05:54:10.814891+0000 UkeTuner[4876:19611] Errors found! Invalidating cache...
+Test Suite 'All tests' started at 2026-12-25 05:54:11.955.
+Test Suite 'UkeTunerTests.xctest' started at 2026-12-25 05:54:11.957.
+Test Suite 'UkeTunerTests' started at 2026-12-25 05:54:11.958.
+Test Case '-[UkeTunerTests.UkeTunerTests testCustomTuningCanBeAddedEditedAndDeleted]' started.
+Test Case '-[UkeTunerTests.UkeTunerTests testCustomTuningCanBeAddedEditedAndDeleted]' passed (0.023 seconds).
+Test Case '-[UkeTunerTests.UkeTunerTests testDetectsEveryStringNote]' started.
+Test Case '-[UkeTunerTests.UkeTunerTests testDetectsEveryStringNote]' passed (1.305 seconds).
+Test Case '-[UkeTunerTests.UkeTunerTests testDialAdvice]' started.
+Test Case '-[UkeTunerTests.UkeTunerTests testDialAdvice]' passed (0.001 seconds).
+Test Case '-[UkeTunerTests.UkeTunerTests testEOnSecondStringIsTheSafeOne]' started.
+Test Case '-[UkeTunerTests.UkeTunerTests testEOnSecondStringIsTheSafeOne]' passed (0.000 seconds).
+Test Case '-[UkeTunerTests.UkeTunerTests testGuidedTuningMovesToTheNextString]' started.
+Test Case '-[UkeTunerTests.UkeTunerTests testGuidedTuningMovesToTheNextString]' passed (0.011 seconds).
+Test Case '-[UkeTunerTests.UkeTunerTests testNoPickEverGoesPastTheLimit]' started.
+Test Case '-[UkeTunerTests.UkeTunerTests testNoPickEverGoesPastTheLimit]' passed (0.002 seconds).
+Test Case '-[UkeTunerTests.UkeTunerTests testPluckingTheWrongStringAsks]' started.
+Test Case '-[UkeTunerTests.UkeTunerTests testPluckingTheWrongStringAsks]' passed (0.139 seconds).
+Test Case '-[UkeTunerTests.UkeTunerTests testPresetsAreCheckedAgainstTheStrings]' started.
+Test Case '-[UkeTunerTests.UkeTunerTests testPresetsAreCheckedAgainstTheStrings]' passed (0.001 seconds).
+Test Case '-[UkeTunerTests.UkeTunerTests testSilenceIsNotANote]' started.
+Test Case '-[UkeTunerTests.UkeTunerTests testSilenceIsNotANote]' passed (0.001 seconds).
+Test Case '-[UkeTunerTests.UkeTunerTests testWindingUpAStringStops]' started.
+Test Case '-[UkeTunerTests.UkeTunerTests testWindingUpAStringStops]' passed (0.006 seconds).
+Test Suite 'UkeTunerTests' passed at 2026-12-25 05:54:13.449.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 1.488 (1.491) seconds
+Test Suite 'UkeTunerTests.xctest' passed at 2026-12-25 05:54:13.449.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 1.488 (1.492) seconds
+Test Suite 'All tests' passed at 2026-12-25 05:54:13.515.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 1.488 (1.559) seconds
+2026-12-25 05:54:16.131 xcodebuild[2593:11373] [MT] IDETestOperationsObserverDebug: 104.849 elapsed -- Testing started completed.
+2026-12-25 05:54:16.131 xcodebuild[2593:11373] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 05:54:16.131 xcodebuild[2593:11373] [MT] IDETestOperationsObserverDebug: 104.849 sec, +104.849 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/ukulele_tuner/ukulele_tuner/build/Logs/Test/Test-UkeTuner-2026.12.25_05-51-58-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
