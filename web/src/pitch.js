@@ -60,15 +60,16 @@ const median = (v) => {
 //  - A string is sharp for a moment just after it is plucked, so that moment is skipped.
 //  - The middle of the last few readings is used, so one wrong reading changes nothing.
 //  - Small changes are followed slowly and big ones quickly, so it is calm but keeps up with the peg.
+//    In the first half second it settles faster, so a short note still gets the right answer.
 //  - When the note has nearly faded away, the last good answer stays.
 export function makeSteadier() {
   const SKIP = 3, KEEP = 7;
-  let recent = [], strays = [], value = null, skip = 0, last = 0, peak = 0;
+  let recent = [], strays = [], value = null, skip = 0, last = 0, peak = 0, age = 0;
   return {
-    reset() { recent = []; strays = []; value = null; skip = 0; last = 0; peak = 0; },
+    reset() { recent = []; strays = []; value = null; skip = 0; last = 0; peak = 0; age = 0; },
     // Returns the steady pitch, or null when there is nothing new to show.
     add(midi, level = 1) {
-      if (level > last * 1.6) { skip = SKIP; peak = level; recent = []; strays = []; }
+      if (level > last * 1.6) { skip = SKIP; peak = level; age = 0; recent = []; strays = []; }
       last = level;
       peak = Math.max(peak, level);
       if (midi === null || level < peak * 0.05) return null;
@@ -86,7 +87,7 @@ export function makeSteadier() {
       if (recent.length < 3) return null;
       const middle = median(recent);
       const gap = value === null ? Infinity : Math.abs(middle - value);
-      value = gap > 1 ? middle : value + (middle - value) * Math.min(0.6, 0.1 + gap * 2.5);
+      value = gap > 1 ? middle : value + (middle - value) * Math.min(0.6, (age++ < 10 ? 0.25 : 0.05) + (gap * 6) ** 2);
       return value;
     },
   };
