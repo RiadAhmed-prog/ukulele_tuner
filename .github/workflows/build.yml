@@ -2,6 +2,8 @@ name: Build iPhone app
 on:
   push:
     branches: [main]
+    # The web page has nothing to do with the iPhone build.
+    paths-ignore: ['docs/**', 'web/**', 'README.md']
   workflow_dispatch:
 permissions:
   contents: write
