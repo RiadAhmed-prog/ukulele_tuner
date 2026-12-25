@@ -11,3 +11,8 @@ On a Mac: `brew install xcodegen && xcodegen generate`, then open `UkeTuner.xcod
 - `App/Sound.swift`: microphone and reference notes
 - `App/TunerModel.swift`: everything the screens show
 - `App/Views`: the screens
+
+## Web version
+
+`docs/` holds the same tuner as a web page. It opens from a Home Screen icon and works offline. Sound is handled on the phone and never sent.
+The source is in `web/`: `npm install && npm test && npm run build`.

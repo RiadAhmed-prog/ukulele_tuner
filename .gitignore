@@ -3,3 +3,4 @@ build/
 DerivedData/
 App/Info.plist
 .DS_Store
+web/node_modules/
